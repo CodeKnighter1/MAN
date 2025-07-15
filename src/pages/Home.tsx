@@ -1,0 +1,226 @@
+import { useState, useEffect, useRef } from "react";
+import Header from "@/components/Home/Header";
+import { Sidebar, SidebarContent, SidebarInset } from "@/components/ui/sidebar";
+import { cn } from "@/lib/utils";
+
+import ProductCard from '@/components/Product/ProductCard';
+import ProductModal from '@/components/Product/ProductModal';
+import { products, data, type Product } from "@/constants";
+import Search from "@/components/Search";
+// import Footer from "@/components/shared/Footer/Footer";
+
+export function Home() {
+    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [quantity, setQuantity] = useState(1);
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
+    const handleCardClick = (product: Product) => {
+        setSelectedProduct(product);
+        setQuantity(1);
+        setIsModalOpen(true);
+    };
+
+    const handleCloseModal = () => {
+        setIsModalOpen(false);
+        setSelectedProduct(null);
+    };
+    const [activeLink, setActiveLink] = useState(data[0].id);
+    const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+    const mainRef = useRef<HTMLElement | null>(null);
+    const isClickScrolling = useRef(false);
+    const scrollTimeout = useRef<number | null>(null);
+    const activeLinkRef = useRef(activeLink);
+
+    useEffect(() => {
+        activeLinkRef.current = activeLink;
+    }, [activeLink]);
+
+    useEffect(() => {
+        const mainElement = mainRef.current;
+        if (!mainElement) return;
+
+        let throttleTimeout: number | null = null;
+
+        const handleScroll = () => {
+            if (isClickScrolling.current) return;
+
+            if (throttleTimeout) return;
+
+            throttleTimeout = window.setTimeout(() => {
+                const triggerPoint = mainElement.getBoundingClientRect().top + mainElement.offsetHeight / 3;
+                let newActiveLink = "";
+
+                for (const sectionData of data) {
+                    const section = sectionRefs.current[sectionData.id];
+                    if (section && section.getBoundingClientRect().top <= triggerPoint) {
+                        newActiveLink = sectionData.id;
+                    }
+                }
+
+                if (mainElement.scrollTop < 50) {
+                    newActiveLink = data[0].id;
+                }
+                else if (mainElement.scrollHeight - mainElement.scrollTop - mainElement.clientHeight < 50) {
+                    newActiveLink = data[data.length - 1].id;
+                }
+
+                if (newActiveLink && newActiveLink !== activeLinkRef.current) {
+                    setActiveLink(newActiveLink);
+                }
+
+                throttleTimeout = null;
+            }, 100);
+        };
+
+        mainElement.addEventListener("scroll", handleScroll);
+        window.addEventListener("resize", handleScroll);
+
+        return () => {
+            mainElement.removeEventListener("scroll", handleScroll);
+            window.removeEventListener("resize", handleScroll);
+            if (throttleTimeout) {
+                clearTimeout(throttleTimeout);
+            }
+        };
+    }, []);
+
+    const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+        e.preventDefault();
+        isClickScrolling.current = true;
+        setActiveLink(id);
+
+        const section = sectionRefs.current[id];
+        if (section) {
+            section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        if (scrollTimeout.current) {
+            clearTimeout(scrollTimeout.current);
+        }
+
+        scrollTimeout.current = window.setTimeout(() => {
+            isClickScrolling.current = false;
+            scrollTimeout.current = null;
+        }, 1000);
+    };
+
+    return (
+        <>
+            <div className="flex flex-col lg:flex-row h-auto lg:h-[calc(100vh-90px)] bg-gradient-to-br from-white via-blue-50 to-indigo-100 dark:from-[#0c4a6e] dark:via-[#2563eb] dark:to-[#1e3a8a]">
+                {/* Sidebar faqat clientda va lg:da chiqadi */}
+                {isClient && (
+                    <Sidebar className="hidden lg:block w-72 border-r pt-[75px] bg-white dark:bg-[#090b11] shadow-md px-4">
+                        <SidebarContent>
+                            <nav className="flex flex-col pt-[85px] md:pt-4 gap-2 pl-2">
+                                {data.map((item) => (
+                                    <a
+                                        key={item.id}
+                                        href={`#${item.id}`}
+                                        onClick={(e) => handleLinkClick(e, item.id)}
+                                        className={cn(
+                                            "flex items-center gap-3 rounded-xl px-2 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] hover:shadow hover:bg-muted/70 dark:hover:bg-white/10",
+                                            {
+                                                "bg-muted font-semibold text-primary shadow-inner dark:bg-white/10": activeLink === item.id,
+                                            }
+                                        )}
+                                    >
+                                        {item.image && (
+                                            <item.image className="h-6 w-6 text-primary dark:text-white" />
+                                        )}
+                                        {item.imageSrc && (
+                                            <img
+                                                src={item.imageSrc}
+                                                className="h-12 w-12 object-contain rounded-md"
+                                                alt={item.title}
+                                            />
+                                        )}
+                                        <span className="truncate">{item.title}</span>
+                                    </a>
+                                ))}
+                            </nav>
+                        </SidebarContent>
+                    </Sidebar>
+                )}
+
+                <SidebarInset
+                    ref={mainRef}
+                    className={cn(
+                        "scrollbar-thin flex-1 p-6 h-full overflow-y-auto bg-[#fdfaf6]/80 dark:bg-[#121212]/80 backdrop-blur-md"
+                    )}
+                >
+                    <Header />
+                    <Search />
+
+                    {/* 768px ≤ width < 1024px uchun menyu (md:block, lg:hidden) */}
+                    <nav className="hidden md:block lg:hidden mb-8">
+                        <div className="bg-white/80 dark:bg-[#181e2a] rounded-xl shadow-md p-4 flex flex-wrap gap-3 justify-center border border-gray-200 dark:border-gray-700">
+                            {data.map((item) => (
+                                <a
+                                    key={item.id}
+                                    href={`#${item.id}`}
+                                    onClick={(e) => handleLinkClick(e, item.id)}
+                                    className={cn(
+                                        "flex items-center gap-2 rounded-lg px-4 py-2 text-base font-medium transition-all duration-150 hover:scale-105 hover:shadow hover:bg-blue-50 dark:hover:bg-white/10",
+                                        { "bg-blue-100 dark:bg-white/10 font-semibold text-primary": activeLink === item.id }
+                                    )}
+                                >
+                                    {item.image && <item.image className="h-5 w-5" />}
+                                    {item.imageSrc && (
+                                        <img src={item.imageSrc} className="h-7 w-7 object-contain" alt={item.title} />
+                                    )}
+                                    <span className="truncate">{item.title}</span>
+                                </a>
+                            ))}
+                        </div>
+                    </nav>
+
+                    <div className="space-y-8 mt-4">
+                        {data.map((item) => (
+                            <section
+                                key={item.id}
+                                id={item.id}
+                                ref={(el) => {
+                                    sectionRefs.current[item.id] = el;
+                                }}
+                                className="pt-4"
+                            >
+                                <h2 className="text-3xl font-bold mb-6 text-[#0a1a31] dark:text-[#f4e8dd] border-b pb-2 font-['Playfair_Display',_serif]">
+                                    {item.title}
+                                </h2>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                    {products.map((product) => (
+                                        <ProductCard
+                                            key={product.id}
+                                            price={product.price}
+                                            title={product.title}
+                                            image={product.image}
+                                            description={product.description}
+                                            onClick={() => handleCardClick(product)}
+                                        />
+                                    ))}
+                                </div>
+
+                            </section>
+                        ))}
+                    </div>
+                </SidebarInset>
+
+                <ProductModal
+                    product={selectedProduct}
+                    isOpen={isModalOpen}
+                    onClose={handleCloseModal}
+                    quantity={quantity}
+                    setQuantity={setQuantity}
+                />
+            </div>
+  
+                {/* <Footer /> */}
+        </>
+    );
+}
