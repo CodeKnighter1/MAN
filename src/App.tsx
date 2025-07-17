@@ -1,5 +1,5 @@
 import Chats from "./components/shared/Chats/Chats";
-import Footer from "./components/shared/Footer/Footer";
+// import Footer from "./components/shared/Footer/Footer";
 import Navbar from "./components/shared/Navbar/Navbar";
 import AppRoutes from "./routes";
 import { SidebarProvider } from "@/components/ui/sidebar";
@@ -17,7 +17,7 @@ export default function App() {
       
 
       </SidebarProvider>
-      <Footer />
+      {/* <Footer /> */}
 
     </>
   )

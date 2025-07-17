@@ -11,7 +11,7 @@ export default function Lang() {
             document.body.style.position = "static";
             document.body.style.top = "auto";
             document.body.style.left = "auto";
-            document.body.style.paddingTop = "90px";
+            document.body.style.paddingTop = "10px";
         };
         fixBody();
         const observer = new MutationObserver(fixBody);

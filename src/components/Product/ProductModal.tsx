@@ -69,26 +69,26 @@ const ProductModal: React.FC<ProductModalProps> = ({
     <DialogPrimitive.Root open={isOpen} onOpenChange={onClose}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 bg-black/30 z-[998]" />
-        <DialogPrimitive.Content className={cn("fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] sm:max-w-md md:max-w-2xl lg:max-w-4xl justify-center items-center bg-background rounded-2xl p-0 shadow-2xl border-none z-[999]")}>
+        <DialogPrimitive.Content className={cn("fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] sm:max-w-md md:max-w-2xl lg:max-w-4xl justify-center items-center bg-background text-foreground rounded-xl p-0 shadow-md border border-border z-[999]")}>
           <div className="grid grid-cols-1 md:grid-cols-2">
             {/* Left card: img */}
-            <div className="p-4 md:p-6 flex flex-col items-center justify-center bg-gray-800 rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none">
+            <div className="p-4 md:p-6 flex flex-col items-center justify-center bg-card rounded-t-xl md:rounded-l-xl md:rounded-tr-none">
               <img
                 src={product.image}
                 alt={product.title}
                 className="w-full max-h-[320px] object-contain rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:brightness-110"
               />
-              <p className="mt-4 text-2xl sm:text-3xl font-semibold text-[#5a3e2b] dark:text-[#fcecdc]">
+              <p className="mt-4 text-2xl sm:text-3xl font-semibold text-primary">
                 {totalPrice}
                 {currency && <span className="ml-1">{currency}</span>}
               </p>
             </div>
             {/* Right card: content */}
-            <div className="p-4 md:p-6 flex flex-col relative bg-gray-800">
+            <div className="flex flex-col p-4 md:p-6">
               <Button
                 variant="ghost"
                 onClick={onClose}
-                className="absolute top-4 right-4 text-gray-500 dark:text-white hover:text-red-500"
+                className="absolute top-4 right-4 text-muted-foreground hover:text-destructive"
               >
                 <IoCloseOutline className="text-2xl" />
               </Button>
@@ -98,8 +98,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
                     {product.title}
                   </h2>
                 </DialogPrimitive.Title>
-
-                <p className="text-sm leading-relaxed text-opacity-80">
+                <p className="text-sm leading-relaxed text-foreground/80">
                   {product.description}
                 </p>
               </div>
@@ -107,7 +106,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
                 <ProductCounter count={quantity} setCount={setQuantity} className='mb-4 w-max' />
                 <Button
                   onClick={handleAddToBasket}
-                  className="w-full h-12 bg-gradient-to-r from-[#1a4ca2] to-[#13997c] hover:brightness-110 text-white font-semibold rounded-xl transition-all duration-300 hover:scale-[1.03] flex items-center justify-center gap-2"
+                  className="w-full h-12 bg-primary text-primary-foreground font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
                 >
                   <SlBasket className="text-xl" />
                   Добавить в корзину

@@ -32,7 +32,7 @@ const LazyImage: React.FC<Props> = ({ alt, srcset, styleClass }) => {
             <div ref={elementRef} className={styleClass}>
                   {
                         isLoader ?
-                              <img src={srcset} alt={alt} loading="lazy" className="w-full h-full object-fill " />
+                              <img src={srcset} alt={alt} loading="lazy" className={`w-full h-full object-fill ${styleClass || ''}`} />
                               : <div className="w-full h-full bg-gray-400"></div>
                   }
             </div>

@@ -7,7 +7,7 @@ import ProductCard from '@/components/Product/ProductCard';
 import ProductModal from '@/components/Product/ProductModal';
 import { products, data, type Product } from "@/constants";
 import Search from "@/components/Search";
-// import Footer from "@/components/shared/Footer/Footer";
+import Footer from "@/components/shared/Footer/Footer";
 
 export function Home() {
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -110,28 +110,27 @@ export function Home() {
     };
 
     return (
-        <>
-            <div className="flex flex-col lg:flex-row h-auto lg:h-[calc(100vh-90px)] bg-gradient-to-br from-white via-blue-50 to-indigo-100 dark:from-[#0c4a6e] dark:via-[#2563eb] dark:to-[#1e3a8a]">
-                {/* Sidebar faqat clientda va lg:da chiqadi */}
+        <div className="min-h-screen flex flex-col bg-background text-foreground">
+            <div className="flex flex-col lg:flex-row flex-1 h-auto">
                 {isClient && (
-                    <Sidebar className="hidden lg:block w-72 border-r pt-[75px] bg-white dark:bg-[#090b11] shadow-md px-4">
+                    <Sidebar
+                        className="hidden lg:block w-72 border-r border-border px-4 mt-[56px] bg-card dark:bg-card shadow-md"
+                    >
                         <SidebarContent>
-                            <nav className="flex flex-col pt-[85px] md:pt-4 gap-2 pl-2">
+                            <nav className="flex flex-col gap-2 pl-2">
                                 {data.map((item) => (
                                     <a
                                         key={item.id}
                                         href={`#${item.id}`}
                                         onClick={(e) => handleLinkClick(e, item.id)}
                                         className={cn(
-                                            "flex items-center gap-3 rounded-xl px-2 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] hover:shadow hover:bg-muted/70 dark:hover:bg-white/10",
+                                            "flex items-center gap-3 rounded-xl px-2 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] hover:shadow hover:bg-muted hover:text-primary text-foreground",
                                             {
-                                                "bg-muted font-semibold text-primary shadow-inner dark:bg-white/10": activeLink === item.id,
+                                                "bg-muted font-semibold text-primary shadow-inner": activeLink === item.id,
                                             }
                                         )}
                                     >
-                                        {item.image && (
-                                            <item.image className="h-6 w-6 text-primary dark:text-white" />
-                                        )}
+                                        {item.image && <item.image className="h-6 w-6 text-primary" />}
                                         {item.imageSrc && (
                                             <img
                                                 src={item.imageSrc}
@@ -145,33 +144,37 @@ export function Home() {
                             </nav>
                         </SidebarContent>
                     </Sidebar>
+
                 )}
 
                 <SidebarInset
                     ref={mainRef}
-                    className={cn(
-                        "scrollbar-thin flex-1 p-6 h-full overflow-y-auto bg-[#fdfaf6]/80 dark:bg-[#121212]/80 backdrop-blur-md"
-                    )}
+                    className="scrollbar-thin flex-1 p-6 pt-[10px] h-full overflow-visible bg-background"
                 >
+                    {/* Header – harakatlanadi */}
                     <Header />
-                    <Search />
 
-                    {/* 768px ≤ width < 1024px uchun menyu (md:block, lg:hidden) */}
-                    <nav className="hidden md:block lg:hidden mb-8">
-                        <div className="bg-white/80 dark:bg-[#181e2a] rounded-xl shadow-md p-4 flex flex-wrap gap-3 justify-center border border-gray-200 dark:border-gray-700">
+                    {/* Search – joyida turadi */}
+                    <div className="w-full sticky top-0 z-30 bg-background/90 backdrop-blur-md pt-2 pb-2">
+                        <Search />
+                    </div>
+
+                    {/* Kategoriyalar – 1024px dan keyin chiqadi, joyida turadi */}
+                    <nav className="sticky top-[60px] z-30 hidden md:block lg:hidden mt-2 bg-background">
+                        <div className="bg-background/90 rounded-xl shadow-md p-2 border border-border overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-hide md:h-12">
                             {data.map((item) => (
                                 <a
                                     key={item.id}
                                     href={`#${item.id}`}
                                     onClick={(e) => handleLinkClick(e, item.id)}
                                     className={cn(
-                                        "flex items-center gap-2 rounded-lg px-4 py-2 text-base font-medium transition-all duration-150 hover:scale-105 hover:shadow hover:bg-blue-50 dark:hover:bg-white/10",
-                                        { "bg-blue-100 dark:bg-white/10 font-semibold text-primary": activeLink === item.id }
+                                        "inline-flex items-center gap-2 rounded-lg px-3 py-1 text-base md:text-sm font-medium transition-all duration-150 hover:scale-105 hover:shadow hover:bg-muted/70 mx-1 md:h-10",
+                                        { "bg-muted font-semibold text-primary": activeLink === item.id }
                                     )}
                                 >
-                                    {item.image && <item.image className="h-5 w-5" />}
+                                    {item.image && <item.image className="h-4 w-4" />}
                                     {item.imageSrc && (
-                                        <img src={item.imageSrc} className="h-7 w-7 object-contain" alt={item.title} />
+                                        <img src={item.imageSrc} className="h-5 w-5 object-contain" alt={item.title} />
                                     )}
                                     <span className="truncate">{item.title}</span>
                                 </a>
@@ -179,7 +182,31 @@ export function Home() {
                         </div>
                     </nav>
 
-                    <div className="space-y-8 mt-4">
+                    {/* Mobil kategoriyalar */}
+                    <nav className="block md:hidden sticky top-[60px] z-30 mt-2 bg-background">
+                        <div className="bg-background/90 rounded-xl shadow-md p-3 border border-border overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-hide flex items-center gap-2">
+                            {data.map((item) => (
+                                <a
+                                    key={item.id}
+                                    href={`#${item.id}`}
+                                    onClick={(e) => handleLinkClick(e, item.id)}
+                                    className={cn(
+                                        "inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 hover:scale-105 hover:shadow hover:bg-muted/70 mx-1",
+                                        { "bg-muted font-semibold text-primary": activeLink === item.id }
+                                    )}
+                                >
+                                    {item.image && <item.image className="h-4 w-4" />}
+                                    {item.imageSrc && (
+                                        <img src={item.imageSrc} className="h-5 w-5 object-contain" alt={item.title} />
+                                    )}
+                                    <span className="truncate">{item.title}</span>
+                                </a>
+                            ))}
+                        </div>
+                    </nav>
+
+                    {/* Product Sections */}
+                    <div className="space-y-8 mt-6">
                         {data.map((item) => (
                             <section
                                 key={item.id}
@@ -187,13 +214,12 @@ export function Home() {
                                 ref={(el) => {
                                     sectionRefs.current[item.id] = el;
                                 }}
-                                className="pt-4"
+                                className="scroll-mt-24"
                             >
-                                <h2 className="text-3xl font-bold mb-6 text-[#0a1a31] dark:text-[#f4e8dd] border-b pb-2 font-['Playfair_Display',_serif]">
+                                <h2 className="text-3xl font-bold mb-6 md:mt-5 lg:mt-0 text-foreground">
                                     {item.title}
                                 </h2>
-
-                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                                     {products.map((product) => (
                                         <ProductCard
                                             key={product.id}
@@ -205,7 +231,6 @@ export function Home() {
                                         />
                                     ))}
                                 </div>
-
                             </section>
                         ))}
                     </div>
@@ -219,8 +244,8 @@ export function Home() {
                     setQuantity={setQuantity}
                 />
             </div>
-  
-                {/* <Footer /> */}
-        </>
+
+            <Footer />
+        </div>
     );
 }

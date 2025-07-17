@@ -37,7 +37,10 @@ function Badge({
   return (
     <Comp
       data-slot="badge"
-      className={cn(badgeVariants({ variant }), className)}
+      className={cn(
+        "inline-flex items-center justify-center rounded-md border bg-gray-200 text-black px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 overflow-hidden",
+        className
+      )}
       {...props}
     />
   )

@@ -92,4 +92,9 @@ export const data: DataItem[] = [
         title: "Turechiskey donarlar",
         imageSrc: turechiskiy1,
     },
+    {
+        id: "Asosiy ovqatlar",
+        title: "Asosiy ovqatlar",
+        imageSrc: shurva1,
+    }
 ];

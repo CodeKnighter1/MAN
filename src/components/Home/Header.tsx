@@ -19,7 +19,7 @@ export default function Header() {
                   ]}>
                         <CarouselContent>
                               {HeaderCarouselData.map((item, index) =>
-                                    <CarouselItem className={cn("h-[260px]")} key={index}>
+                                    <CarouselItem className={cn("h-[200px] md:h-[260px]")} key={index}>
                                           <LazyImage srcset={item} alt="" styleClass='w-full h-full rounded-3xl overflow-hidden' />
                                     </CarouselItem>
                               )}

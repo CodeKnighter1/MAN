@@ -32,36 +32,35 @@ const ProductCard: React.FC<ProductCardProps> = ({ price, image, title, descript
     }
   };
   return (
-    
+
     <div
       onClick={onClick}
-      className="w-full max-w-[100%] sm:max-w-[350px] md:max-w-[320px] lg:max-w-[300px] xl:max-w-[280px] mx-auto cursor-pointer relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#f6eee3] to-[#fefaf6] dark:from-[#2c2c2d] dark:to-[#317c7c] shadow-lg hover:shadow-2xl transition-transform duration-300 hover:scale-[1.02] group font-['Playfair_Display',_serif]"
+      className="card w-full max-w-[350px] mx-auto cursor-pointer relative overflow-hidden group transition-transform duration-300 hover:scale-[1.02]"
     >
-      {/* 🖼 Image */}
-      <LazyImage
-        srcset={image}
-        alt={title}
-        styleClass="h-48 w-full object-cover rounded-t-2xl transition duration-300 group-hover:scale-105 group-hover:brightness-110"
-      />
-
+      <div className='px-1.5 pt-1.5 rounded-md'>
+        {/* 🖼 Image */}
+        <LazyImage
+          srcset={image}
+          alt={title}
+          styleClass="h-32 sm:h-40 md:h-42 w-full object-cover rounded-t-xl transition duration-300 group-hover:scale-105 group-hover:brightness-110"
+        />
+      </div>
       {/* 📄 Content */}
-      <div className="p-4">
+      <div className="px-4 mt-1 sm:py-3 lg:pb-2.5">
         {/* 💰 Price */}
-        <div className="text-xl font-bold mb-2 text-[#0a1035] dark:text-[#f4dfc8] drop-shadow-sm">
+        <div className="text-xl font-bold mb-1 lg:mb-2">
           {price}
         </div>
-
         {/* 📝 Title + Description + Favorite */}
         <div className="flex items-start gap-2">
           <div className="flex flex-col flex-grow">
-            <h3 className="text-lg font-semibold text-[#111140] dark:text-white leading-snug">
+            <h3 className="text-lg font-semibold leading-snug">
               {title}
             </h3>
-            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            <p className="mt-0.5 sm:mt-2.5 lg:mt-2 text-sm text-foreground/70 leading-relaxed">
               {description}
             </p>
           </div>
-
           {/* ❤️ Heart */}
           {isFavourited ? (
             <FaHeart
@@ -76,7 +75,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ price, image, title, descript
           )}
         </div>
       </div>
-
     </div>
 
 

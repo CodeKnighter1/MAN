@@ -13,21 +13,21 @@ export default function Basket() {
     const totalCount = basket.reduce((sum, item) => sum + item.count, 0);
     const totalPrice = basket.reduce((sum, item) => sum + Number(item.price.replace(/[^\d.]/g, "")) * item.count, 0);
     return (
-        <div className={`${styles.container} py-4`}> {/* Add vertical padding for mobile */}
+        <div className={`${styles.container} py-4 bg-background text-foreground`}> {/* Add vertical padding for mobile */}
             <BackButton className="ml-0 mb-4 sm:ml-auto" />
             <div className="flex flex-col gap-6 w-full lg:flex-row lg:gap-8">
                 {/* Orders List */}
-                <Card className="w-full lg:w-2/3 flex flex-col gap-0 pt-4 px-2 sm:px-4">
+                <Card className="w-full lg:w-2/3 flex flex-col gap-0 pt-4 px-2 sm:px-4 bg-card text-card-foreground border border-border shadow-md rounded-xl">
                     <h2 className="text-xl sm:text-2xl md:text-3xl leading-tight uppercase font-bold mb-4 sm:mb-6">
                         Savatchadagi mahsulotlar
                     </h2>
                     {basket.length === 0 ? (
-                        <div className="text-center text-gray-500 py-8 text-base sm:text-lg">
+                        <div className="text-center text-muted-foreground py-8 text-base sm:text-lg">
                             Savatchangiz hozircha bo'sh.
                         </div>
                     ) : (
                         basket.map((item) => (
-                            <div key={item.id} className="flex flex-col sm:flex-row gap-3 sm:gap-4 py-4 border-b last:border-b-0">
+                            <div key={item.id} className="flex flex-col sm:flex-row gap-3 sm:gap-4 py-4 border-b border-border last:border-b-0">
                                 <div className="w-full sm:w-[120px] h-[120px] flex-shrink-0 mx-auto sm:mx-0">
                                     <img src={item.img} className="h-full w-full object-cover rounded-md" alt={item.name} />
                                 </div>
@@ -37,9 +37,8 @@ export default function Basket() {
                                         <span className="text-base sm:text-lg font-bold">{Number(item.price.replace(/[^\d.]/g, "")) * item.count} UZS</span>
                                     </div>
                                     <div className="flex flex-row sm:flex-col justify-between items-center sm:items-end gap-2 sm:gap-4 mt-2 sm:mt-0">
-                                        <RiDeleteBin6Fill className="text-[#FF3333] cursor-pointer text-2xl" onClick={() => removeFromBasket(item.id)} />
+                                        <RiDeleteBin6Fill className="text-destructive cursor-pointer text-2xl" onClick={() => removeFromBasket(item.id)} />
                                         <ProductCounter
-                                            count={item.count}
                                             setCount={(c) => setCount(item.id, c)}
                                         />
                                     </div>

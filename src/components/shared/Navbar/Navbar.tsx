@@ -2,40 +2,60 @@ import { Link } from "react-router-dom";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import Lang from "./Lang";
 import User from "./User";
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@/components/ui/badge";
 import { SlBasket } from "react-icons/sl";
 import { styles } from "@/styles/style";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
-import { useBasketStore } from '@/store/basketStore';
+import { useBasketStore } from "@/store/basketStore";
 
 export default function Navbar() {
-    const basketCount = useBasketStore((state) => state.basket.reduce((sum, item) => sum + item.count, 0));
+  const basketCount = useBasketStore((state) =>
+    state.basket.reduce((sum, item) => sum + item.count, 0)
+  );
 
-    return (
-        <nav className={`w-full border-b-1 py-[16px] h-[75px] fixed top-0 left-0 right-0 z-89 bg-background`}>
-            <div className={`${styles.container}`}>
-                <div className="flex items-center w-full justify-between">
-                    <div className="flex items-center gap-4">
-                        {/* Hamburger menu for mobile */}
-                        <SidebarTrigger className="md:hidden" />
-                        <Link to='/' className="hidden sm:block">Logo</Link>
-                    </div>
-                    <div className="flex items-center ml-auto gap-[18px]">
-                        <Link to={'/basket'} className="cursor-pointer">
-                            <Button variant="outline" className="h-[42px] cursor-pointer max-w-[42px] bg-background w-[100%] px-[10px] relative">
-                                <SlBasket className="text-[24px]" />
-                                <Badge className="absolute top-0 right-0 h-4 min-w-4 bg-[red] translate-y-[10%] translate-x-[-25%] text-white font-[600] rounded-full px-1 font-mono tabular-nums">
-                                    {basketCount}
-                                </Badge>
-                            </Button>
-                        </Link>
-                        <ModeToggle />
-                        <Lang />
-                        <User />
-                    </div>
-                </div>
-            </div>
-        </nav>
-    )
+  return (
+    <nav className="bg-background border-b border-border h-16 w-full">
+      <div className={`${styles.container} h-full flex items-center justify-between`}>
+        
+        {/* Logo + Mobile Sidebar Trigger */}
+        <div className="flex items-center gap-3 sm:gap-4 h-full">
+          <SidebarTrigger className="md:hidden" />
+  
+          <Link
+            to="/"
+            className="flex items-center gap-2 text-xl sm:text-2xl font-bold text-primary whitespace-nowrap tracking-tight h-full"
+            style={{ letterSpacing: '-0.5px' }}
+          >
+            <span>🍽️</span>
+            <span className="hidden sm:inline-block">BistroX</span>
+          </Link>
+        </div>
+  
+        {/* Right side controls */}
+        <div className="flex items-center gap-2 sm:gap-4 h-full">
+          
+          {/* Basket */}
+          <Link to="/basket" className="relative group">
+            <Button className="relative p-2 sm:p-2.5 h-11 w-11 rounded-full hover:bg-muted transition-colors">
+              <SlBasket className="text-xl transition-transform group-hover:scale-110" />
+              {basketCount > 0 && (
+                <Badge className="absolute -top-1 -right-1 h-4 min-w-4 text-[10px] px-1 bg-destructive text-white rounded-full font-semibold">
+                  {basketCount}
+                </Badge>
+              )}
+            </Button>
+          </Link>
+  
+          {/* Toggle, Language, User */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <ModeToggle />
+            <Lang />
+            <User />
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+  
 }

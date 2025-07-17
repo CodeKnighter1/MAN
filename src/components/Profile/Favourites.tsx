@@ -7,36 +7,36 @@ export default function Favourites() {
       const favourites = useFavouritesStore((state) => state.favourites);
       const removeFromFavourites = useFavouritesStore((state) => state.removeFromFavourites);
       return (
-            <div>
-                  <div>
-                        <h2 className={`${styles.title} mb-[22px]`}>Sevimlilar</h2>
-                        {favourites.length === 0 ? (
-                              <Empty />
-                        ) : (
-                              <div className='grid grid-cols-3 gap-[12px]'>
-                                    {favourites.map(item => (
-                                          <div key={item.id} className={` flex flex-col gap-[20px] border-1 rounded-[10px]`}>
-                                                <div className='w-full h-[165px]'>
-                                                      <img src={item.img} className='h-full w-full' alt={item.name} />
-                                                </div>
-                                                <div className='flex flex-col gap-[10px] p-[10px] relative'>
-                                                      <span className='text-[18px] font-[600]'>{item.price}</span>
-                                                      <div className='flex items-end gap-[14px]'>
-                                                            <div className='flex flex-col'>
-                                                                  <h3 className="text-base mb-[6px] font-semibold text-gray-900 dark:text-white">{item.name}</h3>
-                                                                  <p className="text-gray-600 dark:text-gray-400">{item.description}</p>
-                                                            </div>
-                                                            <FaHeart
-                                                                  className='text-[20px] absolute top-[12px] right-[10px] cursor-pointer text-red-600 fill-red-600'
-                                                                  onClick={() => removeFromFavourites(item.id)}
-                                                            />
-                                                      </div>
-                                                </div>
-                                          </div>
-                                    ))}
-                              </div>
-                        )}
-                  </div>
+            <div className="w-full max-w-4xl mx-auto px-2 sm:px-4 md:px-0">
+                <div>
+                    <h2 className={`${styles.title} mb-6 text-center sm:text-left`}>Sevimlilar</h2>
+                    {favourites.length === 0 ? (
+                        <Empty />
+                    ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            {favourites.map(item => (
+                                <div key={item.id} className="flex flex-col gap-4 border rounded-xl bg-white dark:bg-[#181e2a] shadow-sm overflow-hidden">
+                                    <div className="w-full h-40 sm:h-44 md:h-48">
+                                        <img src={item.img} className="h-full w-full object-cover" alt={item.name} />
+                                    </div>
+                                    <div className="flex flex-col gap-2 p-3 relative">
+                                        <span className="text-lg font-bold">{item.price}</span>
+                                        <div className="flex items-end gap-3">
+                                            <div className="flex flex-col">
+                                                <h3 className="text-base mb-1 font-semibold text-gray-900 dark:text-white">{item.name}</h3>
+                                                <p className="text-sm text-gray-600 dark:text-gray-400">{item.description}</p>
+                                            </div>
+                                            <FaHeart
+                                                className="text-xl absolute top-3 right-3 cursor-pointer text-red-600 fill-red-600"
+                                                onClick={() => removeFromFavourites(item.id)}
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
             </div>
       )
 }

@@ -6,15 +6,15 @@ export default function Footer() {
   const navigate = useNavigate()
 
   return (
-    <footer className="w-full bg-[#f5f3ef] dark:bg-[#1a1a1a] text-[#1e293b] dark:text-gray-200 pt-10 pb-6 pl-20 border-t border-gray-200 dark:border-gray-700 font-['Playfair_Display',_serif]">
+    <footer className="w-full  bg-background text-foreground pt-10 pb-6  font-serif lg:pl-72">
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Upper grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
 
           {/* Logo */}
           <div>
-            <h1 className="text-3xl font-bold text-[#2c2c2c] dark:text-white mb-4">LOGO</h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400 max-w-[90%] md:max-w-[100%]">
+            <h1 className="text-3xl font-bold text-foreground mb-4">LOGO</h1>
+            <p className="text-sm text-muted-foreground max-w-[90%] md:max-w-[100%]">
               Eng yaxshi taomlar, eng yaxshi xizmat. Sizni kutamiz!
             </p>
           </div>
@@ -26,7 +26,7 @@ export default function Footer() {
               {ProfileMenusData.slice(0, 6).map(({ id, name, slug }) => (
                 <li
                   key={id}
-                  className="hover:underline hover:text-blue-700 dark:hover:text-blue-400 cursor-pointer transition-colors"
+                  className="hover:underline hover:text-primary cursor-pointer transition-colors"
                   onClick={() => navigate(`/profile/${slug}`)}
                 >
                   {name}
