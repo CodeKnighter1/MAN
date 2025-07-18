@@ -8,7 +8,7 @@ export default function Profile() {
       return (
             <div className={`${styles.container}`}>
                 <BackButton className="mt-[12px]" />
-                <div className="w-full grid grid-cols-1 min-[500px]:grid-cols-[1fr_2fr] gap-x-10 gap-y-6">
+                <div className="w-full grid grid-cols-1 bg-card min-[500px]:grid-cols-[1fr_2fr] gap-x-10 gap-y-6">
                     <div>
                         <ProfileAside />
                     </div>

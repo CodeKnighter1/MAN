@@ -37,8 +37,9 @@ export default function Basket() {
                                         <span className="text-base sm:text-lg font-bold">{Number(item.price.replace(/[^\d.]/g, "")) * item.count} UZS</span>
                                     </div>
                                     <div className="flex flex-row sm:flex-col justify-between items-center sm:items-end gap-2 sm:gap-4 mt-2 sm:mt-0">
-                                        <RiDeleteBin6Fill className="text-destructive cursor-pointer text-2xl" onClick={() => removeFromBasket(item.id)} />
+                                        <RiDeleteBin6Fill className="text-black dark:text-white cursor-pointer text-2xl" onClick={() => removeFromBasket(item.id)} />
                                         <ProductCounter
+                                            count={item.count}
                                             setCount={(c) => setCount(item.id, c)}
                                         />
                                     </div>

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import Header from "@/components/Home/Header";
 import { Sidebar, SidebarContent, SidebarInset } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
+import {motion} from 'framer-motion';
 
 import ProductCard from '@/components/Product/ProductCard';
 import ProductModal from '@/components/Product/ProductModal';
@@ -114,7 +115,7 @@ export function Home() {
             <div className="flex flex-col lg:flex-row flex-1 h-auto">
                 {isClient && (
                     <Sidebar
-                        className="hidden lg:block w-72 border-r border-border px-4 mt-[56px] bg-card dark:bg-card shadow-md"
+                        className="hidden lg:block w-72 px-4 mt-[77px] bg-card dark:bg-card shadow-lg"
                     >
                         <SidebarContent>
                             <nav className="flex flex-col gap-2 pl-2">
@@ -124,7 +125,7 @@ export function Home() {
                                         href={`#${item.id}`}
                                         onClick={(e) => handleLinkClick(e, item.id)}
                                         className={cn(
-                                            "flex items-center gap-3 rounded-xl px-2 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] hover:shadow hover:bg-muted hover:text-primary text-foreground",
+                                            "bg-kategory flex items-center gap-3 rounded-xl shadow-sm dark:shadow-md px-2 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] hover:shadow hover:bg-muted hover:text-primary text-foreground",
                                             {
                                                 "bg-muted font-semibold text-primary shadow-inner": activeLink === item.id,
                                             }
@@ -160,7 +161,14 @@ export function Home() {
                     </div>
 
                     {/* Kategoriyalar – 1024px dan keyin chiqadi, joyida turadi */}
-                    <nav className="sticky top-[60px] z-30 hidden md:block lg:hidden mt-2 bg-background">
+                    
+                    {/* // Sticky nav (desktop va tablet) */}
+                    <motion.nav
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, ease: 'easeOut' }}
+                        className="sticky top-[75px] z-30 hidden md:block lg:hidden mt-2 bg-background"
+                    >
                         <div className="bg-background/90 rounded-xl shadow-md p-2 border border-border overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-hide md:h-12">
                             {data.map((item) => (
                                 <a
@@ -180,10 +188,15 @@ export function Home() {
                                 </a>
                             ))}
                         </div>
-                    </nav>
-
-                    {/* Mobil kategoriyalar */}
-                    <nav className="block md:hidden sticky top-[60px] z-30 mt-2 bg-background">
+                    </motion.nav>
+{/* 
+// Sticky nav (mobil) */}
+                    <motion.nav
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, ease: 'easeOut', delay: 0.1 }}
+                        className="block md:hidden sticky top-[79px] z-30 mt-2 bg-background"
+                    >
                         <div className="bg-background/90 rounded-xl shadow-md p-3 border border-border overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-hide flex items-center gap-2">
                             {data.map((item) => (
                                 <a
@@ -203,7 +216,8 @@ export function Home() {
                                 </a>
                             ))}
                         </div>
-                    </nav>
+                    </motion.nav>
+
 
                     {/* Product Sections */}
                     <div className="space-y-8 mt-6">

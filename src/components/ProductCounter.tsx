@@ -17,7 +17,7 @@ export default function ProductCounter({ count, setCount, className }: ProductCo
             >
                 <Minus className="h-3 w-3 md:h-4 md:w-4 lg:h-6 sm:w-6 text-gray-800 dark:text-gray-200" />
             </Button>
-            <span className="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-gray-100 w-10 text-center">{count}</span>
+            <span className="text-xl sm:text-2xl font-semibold text-text w-10 text-center">{count}</span>
             <Button
                 onClick={() => setCount(count + 1)}
                 className="bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-full md:w-6 md:h-6 sm:w-5 lg:h-9 lg:w-9 w-5 h-5 p-2 transition-colors"

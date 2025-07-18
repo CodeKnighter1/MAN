@@ -1,7 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, } from "@/components/ui/dropdown-menu"
-import { FaUser } from "react-icons/fa";
-import { IoMdHeartEmpty } from "react-icons/io";
+// import { FaUser } from "react-icons/fa";
+// import { IoMdHeartEmpty } from "react-icons/io";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ProfileMenusData } from "@/constants";
