@@ -68,11 +68,11 @@ const ProductModal: React.FC<ProductModalProps> = ({
   return (
     <DialogPrimitive.Root open={isOpen} onOpenChange={onClose}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 bg-background z-[998]" />
-        <DialogPrimitive.Content className={cn("fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] sm:max-w-md md:max-w-2xl lg:max-w-4xl justify-center items-center bg-background text-foreground rounded-xl p-0 shadow-md border border-border z-[999]")}>
+        <DialogPrimitive.Overlay className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[998]" />
+        <DialogPrimitive.Content className={cn("fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] sm:max-w-md md:max-w-2xl lg:max-w-4xl justify-center items-center bg-card text-card-foreground rounded-xl p-0 shadow-md border border-border z-[999]")}>
           <div className="grid grid-cols-1 md:grid-cols-2">
             {/* Left card: img */}
-            <div className="p-4 md:p-6 flex flex-col items-center justify-center bg-card rounded-t-xl md:rounded-l-xl md:rounded-tr-none">
+            <div className="p-4 md:p-6 flex flex-col items-center justify-center bg-kategory rounded-t-xl md:rounded-l-xl md:rounded-tr-none">
               <img
                 src={product.image}
                 alt={product.title}

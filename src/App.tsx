@@ -9,12 +9,15 @@ export default function App() {
     <>
       <SidebarProvider>
         <div className="flex flex-col w-full">
-          <Navbar />
+          <div className="lg:w-full lg:sticky lg:top-0 lg:z-10 bg-background/90 backdrop-blur-xl">
+            <Navbar />
+          </div>
+
           <AppRoutes />
         </div>
         <Chats />
-      
-      
+
+
 
       </SidebarProvider>
       {/* <Footer /> */}

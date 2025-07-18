@@ -38,7 +38,7 @@ export default function Navbar() {
           {/* Basket */}
           <Link to="/basket" className="relative group">
             <Button
-              className="relative p-2 sm:p-2.5 h-11 w-11 rounded-full bg-background dark:border dark:border-gray-700 transition-all duration-300 hover:shadow-md hover:scale-105"
+              className="relative p-2 sm:p-2.5 h-11 w-11 rounded-sm bg-background dark:border dark:border-gray-700 transition-all duration-300 hover:shadow-md hover:scale-105"
             >
               <SlBasket className="text-xl transition-transform duration-300 ease-in-out group-hover:rotate-[10deg] group-hover:scale-110" />
 

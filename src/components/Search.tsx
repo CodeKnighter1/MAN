@@ -13,7 +13,7 @@ export default function Search() {
                     placeholder="Searching..."
                     value={value}
                     onChange={(e) => setValue(e.target.value)}
-                    className="w-full text-base h-[48px] pl-10 pr-10 mb-1 rounded-xl bg-transparent text-foreground shadow-none focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-200"
+                    className="w-full text-base h-[52px] md:h-[50px] pl-10 pr-10 mb-1 rounded-3xl bg-transparent text-foreground shadow-none focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-200"
                 />
                 {value && (
                     <IoMdClose

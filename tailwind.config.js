@@ -4,7 +4,7 @@ module.exports = {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class', // yoki 'media' agar avtomatik dark mode istasang
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -24,7 +24,6 @@ module.exports = {
         kategory: "var(--kategory)",
         "kategory-foreground": "var(--kategory-foreground)",
       },
-      
       blur: {
         xs: '2px',
         sm: '4px',
@@ -41,12 +40,27 @@ module.exports = {
         'height': 'height',
         'spacing': 'margin, padding',
       },
-      
     },
   },
   plugins: [
-    require('@tailwindcss/forms'), // inputlar uchun
+    require('@tailwindcss/forms'),
     require('@tailwindcss/typography'),
     require('@tailwindcss/aspect-ratio'),
+    require('tw-animate-css'),
+
+    // Quyidagi qatorda agar `tw-animate-css` real plugin bo‘lsa:
+    // require('tw-animate-css'),
+  ],
+  safelist: [
+    'bg-background',
+    'bg-card',
+    'bg-kategory',
+    'bg-muted',
+    'bg-primary',
+    'bg-foreground',
+    'text-foreground',
+    'text-primary',
+    'text-muted',
+    'border-border',
   ],
 }

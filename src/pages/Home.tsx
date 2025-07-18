@@ -125,7 +125,7 @@ export function Home() {
                                         href={`#${item.id}`}
                                         onClick={(e) => handleLinkClick(e, item.id)}
                                         className={cn(
-                                            "bg-kategory flex items-center gap-3 rounded-xl shadow-sm dark:shadow-md px-2 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] hover:shadow hover:bg-muted hover:text-primary text-foreground",
+                                            "bg-kategory flex items-center gap-3 rounded-xl shadow-lg dark:shadow-md px-2 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] hover:shadow hover:bg-muted hover:text-primary text-foreground",
                                             {
                                                 "bg-muted font-semibold text-primary shadow-inner": activeLink === item.id,
                                             }
@@ -156,7 +156,7 @@ export function Home() {
                     <Header />
 
                     {/* Search – joyida turadi */}
-                    <div className="w-full sticky top-0 z-30 bg-background/90 backdrop-blur-md pt-2 pb-2">
+                    <div className="w-full sticky top-0 lg:top-16 z-30 bg-background/90 backdrop-blur-md pt-2 pb-2">
                         <Search />
                     </div>
 
@@ -169,20 +169,20 @@ export function Home() {
                         transition={{ duration: 0.4, ease: 'easeOut' }}
                         className="sticky top-[75px] z-30 hidden md:block lg:hidden mt-2 bg-background"
                     >
-                        <div className="bg-background/90 rounded-xl shadow-md p-2 border border-border overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-hide md:h-12">
+                        <div className="bg-background/90 rounded-xl shadow-md p-2 border border-border overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-hide md:h-16">
                             {data.map((item) => (
                                 <a
                                     key={item.id}
                                     href={`#${item.id}`}
                                     onClick={(e) => handleLinkClick(e, item.id)}
                                     className={cn(
-                                        "inline-flex items-center gap-2 rounded-lg px-3 py-1 text-base md:text-sm font-medium transition-all duration-150 hover:scale-105 hover:shadow hover:bg-muted/70 mx-1 md:h-10",
+                                        "inline-flex items-center gap-2 rounded-lg px-3 py-1 text-base md:text-md font-medium transition-all duration-150 hover:scale-105 hover:shadow hover:bg-muted/70 mx-1 md:h-10",
                                         { "bg-muted font-semibold text-primary": activeLink === item.id }
                                     )}
                                 >
-                                    {item.image && <item.image className="h-4 w-4" />}
+                                    {item.image && <item.image className="h-6 w-6" />}
                                     {item.imageSrc && (
-                                        <img src={item.imageSrc} className="h-5 w-5 object-contain" alt={item.title} />
+                                        <img src={item.imageSrc} className="h-6 w-6 object-contain" alt={item.title} />
                                     )}
                                     <span className="truncate">{item.title}</span>
                                 </a>

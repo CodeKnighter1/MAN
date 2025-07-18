@@ -27,7 +27,7 @@ export default function About() {
                                 </div>
                             </div>
                             <div className="flex items-center gap-[12px] py-[12px] not-last-of-type:border-b-1">
-                                <span className="flex items-center justify-center min-w-[42px] h-[42px] rounded-[50%] bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600"><IoIosPin className="text-[24px]" /></span>
+                                <span className="flex items-center justify-center min-w-[42px] h-[42px] rounded-[50%] text-primary bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600"><IoIosPin className="text-[24px]" /></span>
                                 <div className="flex flex-col">
                                     <h4 className="text-[18px] font-[500]">Bektemir</h4>
                                     <p className="text-[16px] font-[400] text-gray-600 dark:text-gray-400">Uzbekistan, Tashkent, Bektemir District, Nurafshon Mahallah</p>

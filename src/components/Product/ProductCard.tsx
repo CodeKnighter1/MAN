@@ -57,9 +57,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ price, image, title, descript
             <h3 className="text-lg font-semibold leading-snug">
               {title}
             </h3>
-            <p className="mt-0.5 sm:mt-2.5 lg:mt-2 text-sm text-foreground/70 leading-relaxed">
+            {/* <p className="mt-0.5 sm:mt-2.5 lg:mt-2 text-sm text-foreground/70 leading-relaxed">
               {description}
-            </p>
+            </p> */}
           </div>
           {/* ❤️ Heart */}
           {isFavourited ? (

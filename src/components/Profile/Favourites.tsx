@@ -13,17 +13,17 @@ export default function Favourites() {
                     {favourites.length === 0 ? (
                         <Empty />
                     ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 bg-background">
                             {favourites.map(item => (
-                                <div key={item.id} className="flex flex-col gap-4 border rounded-xl bg-white dark:bg-[#181e2a] shadow-sm overflow-hidden">
+                                <div key={item.id} className="flex flex-col gap-4 border rounded-xl bg-background shadow-xl overflow-hidden">
                                     <div className="w-full h-40 sm:h-44 md:h-48">
                                         <img src={item.img} className="h-full w-full object-cover" alt={item.name} />
                                     </div>
                                     <div className="flex flex-col gap-2 p-3 relative">
-                                        <span className="text-lg font-bold">{item.price}</span>
+                                        <span className="text-lg text-primary font-bold">{item.price}</span>
                                         <div className="flex items-end gap-3">
                                             <div className="flex flex-col">
-                                                <h3 className="text-base mb-1 font-semibold text-gray-900 dark:text-white">{item.name}</h3>
+                                                <h3 className="text-base mb-1 font-semibold text-primary">{item.name}</h3>
                                                 <p className="text-sm text-gray-600 dark:text-gray-400">{item.description}</p>
                                             </div>
                                             <FaHeart

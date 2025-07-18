@@ -17,7 +17,7 @@ export default function Basket() {
             <BackButton className="ml-0 mb-4 sm:ml-auto" />
             <div className="flex flex-col gap-6 w-full lg:flex-row lg:gap-8">
                 {/* Orders List */}
-                <Card className="w-full lg:w-2/3 flex flex-col gap-0 pt-4 px-2 sm:px-4 bg-card text-card-foreground border border-border shadow-md rounded-xl">
+                <Card className="w-full lg:w-2/3 flex flex-col gap-0 pt-4 px-2 sm:px-4 bg-card text-card-foreground border border-border shadow-md rounded-sm">
                     <h2 className="text-xl sm:text-2xl md:text-3xl leading-tight uppercase font-bold mb-4 sm:mb-6">
                         Savatchadagi mahsulotlar
                     </h2>
@@ -37,7 +37,7 @@ export default function Basket() {
                                         <span className="text-base sm:text-lg font-bold">{Number(item.price.replace(/[^\d.]/g, "")) * item.count} UZS</span>
                                     </div>
                                     <div className="flex flex-row sm:flex-col justify-between items-center sm:items-end gap-2 sm:gap-4 mt-2 sm:mt-0">
-                                        <RiDeleteBin6Fill className="text-black dark:text-white cursor-pointer text-2xl" onClick={() => removeFromBasket(item.id)} />
+                                        <RiDeleteBin6Fill className="text-priorty cursor-pointer text-2xl" onClick={() => removeFromBasket(item.id)} />
                                         <ProductCounter
                                             count={item.count}
                                             setCount={(c) => setCount(item.id, c)}
@@ -49,7 +49,7 @@ export default function Basket() {
                     )}
                 </Card>
                 {/* Summary */}
-                <Card className="w-full lg:w-1/3 h-fit px-4 py-6 flex flex-col justify-between mt-4 lg:mt-0">
+                <Card className="w-full lg:w-1/3 h-fit bg-background text-primary px-4 py-6 flex flex-col justify-between mt-4 lg:mt-0">
                     <h3 className="text-lg sm:text-xl font-semibold capitalize mb-4">
                         Umumiy ma'lumot
                     </h3>
