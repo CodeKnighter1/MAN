@@ -6,7 +6,7 @@ import { useState } from "react";
 export default function Search() {
     const [value, setValue] = useState("");
     return (
-        <form className="w-full flex sm:flex-row items-center gap-4 pt-3 px-2 sm:px-4 bg-card text-foreground rounded-xl shadow-md">
+        <form className="w-full flex sm:flex-row items-center gap-4 pt-3 px-2 sm:px-4 bg-card text-foregroundx` shadow-md">
             <div className="relative w-full sm:max-w-[100%]">
                 <IoIosSearch className="absolute top-1/2 left-3 -translate-y-1/2 text-xl text-muted-foreground" />
                 <Input

@@ -124,6 +124,16 @@ function SidebarProvider({
     [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
   )
 
+  // Filter out custom props so they are not passed to <div>
+  // @ts-ignore
+  const divProps = { ...props };
+  // @ts-ignore
+  if ('onOpenChange' in divProps) delete divProps.onOpenChange;
+  // @ts-ignore
+  if ('defaultOpen' in divProps) delete divProps.defaultOpen;
+  // @ts-ignore
+  if ('open' in divProps) delete divProps.open;
+
   return (
     <SidebarContext.Provider value={contextValue}>
       <TooltipProvider delayDuration={0}>
@@ -140,7 +150,7 @@ function SidebarProvider({
             "group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full",
             className
           )}
-          {...props}
+          {...divProps}
         >
           {children}
         </div>
@@ -161,7 +171,7 @@ function Sidebar({
   variant?: "sidebar" | "floating" | "inset"
   collapsible?: "offcanvas" | "icon" | "none"
 }) {
-  const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+  const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
   if (collapsible === "none") {
     return (
@@ -175,7 +185,7 @@ function Sidebar({
       >
         {children}
       </div>
-    )
+    );
   }
 
   if (isMobile) {
@@ -200,8 +210,18 @@ function Sidebar({
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
       </Sheet>
-    )
+    );
   }
+
+  // Filter out custom props so they are not passed to <div>
+  // @ts-ignore
+  const divProps = { ...props };
+  // @ts-ignore
+  if ('onOpenChange' in divProps) delete divProps.onOpenChange;
+  // @ts-ignore
+  if ('defaultOpen' in divProps) delete divProps.defaultOpen;
+  // @ts-ignore
+  if ('open' in divProps) delete divProps.open;
 
   return (
     <div
@@ -211,6 +231,7 @@ function Sidebar({
       data-variant={variant}
       data-side={side}
       data-slot="sidebar"
+      {...divProps}
     >
       {/* This is what handles the sidebar gap on desktop */}
       <div
@@ -237,7 +258,6 @@ function Sidebar({
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=right]:border-l",
           className
         )}
-        {...props}
       >
         <div
           data-sidebar="sidebar"
@@ -248,7 +268,7 @@ function Sidebar({
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 function SidebarTrigger({

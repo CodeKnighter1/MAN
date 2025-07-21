@@ -40,6 +40,9 @@ module.exports = {
         'height': 'height',
         'spacing': 'margin, padding',
       },
+      fontFamily: {
+        poppins: ['Poppins', 'sans-serif'],
+      },
     },
   },
   plugins: [
@@ -47,7 +50,6 @@ module.exports = {
     require('@tailwindcss/typography'),
     require('@tailwindcss/aspect-ratio'),
     require('tw-animate-css'),
-
     // Quyidagi qatorda agar `tw-animate-css` real plugin bo‘lsa:
     // require('tw-animate-css'),
   ],

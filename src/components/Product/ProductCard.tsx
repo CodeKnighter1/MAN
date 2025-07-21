@@ -42,19 +42,19 @@ const ProductCard: React.FC<ProductCardProps> = ({ price, image, title, descript
         <LazyImage
           srcset={image}
           alt={title}
-          styleClass="h-32 sm:h-40 md:h-42 w-full object-cover rounded-t-xl transition duration-300 group-hover:scale-105 group-hover:brightness-110"
+          styleClass="h-32 sm:h-40 md:h-42 w-full object-cover rounded-xl transition duration-300 group-hover:scale-105 group-hover:brightness-110"
         />
       </div>
       {/* 📄 Content */}
       <div className="px-4 mt-1 sm:py-3 lg:pb-2.5">
         {/* 💰 Price */}
-        <div className="text-xl font-bold mb-1 lg:mb-2">
+        <div className="text-2xl font-semibold font-sans text-primary mb-1 lg:mb-2">
           {price}
         </div>
         {/* 📝 Title + Description + Favorite */}
         <div className="flex items-start gap-2">
           <div className="flex flex-col flex-grow">
-            <h3 className="text-lg font-semibold leading-snug">
+            <h3 className="text-lg font-semibold font-poppins mb-2 lg:mb-1 text-primary leading-snug">
               {title}
             </h3>
             {/* <p className="mt-0.5 sm:mt-2.5 lg:mt-2 text-sm text-foreground/70 leading-relaxed">

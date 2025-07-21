@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import Header from "@/components/Home/Header";
 import { Sidebar, SidebarContent, SidebarInset } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
-import {motion} from 'framer-motion';
+import { motion } from 'framer-motion';
 
 import ProductCard from '@/components/Product/ProductCard';
 import ProductModal from '@/components/Product/ProductModal';
@@ -115,10 +115,10 @@ export function Home() {
             <div className="flex flex-col lg:flex-row flex-1 h-auto">
                 {isClient && (
                     <Sidebar
-                        className="hidden lg:block w-72 px-4 mt-[77px] bg-card dark:bg-card shadow-lg"
+                        className="hidden md:block w-72 px-4 mt-[77px] bg-card dark:bg-card shadow-lg"
                     >
                         <SidebarContent>
-                            <nav className="flex flex-col gap-2 pl-2">
+                            <nav className="hidden md:flex flex-col gap-2 pl-2">
                                 {data.map((item) => (
                                     <a
                                         key={item.id}
@@ -156,61 +156,77 @@ export function Home() {
                     <Header />
 
                     {/* Search – joyida turadi */}
-                    <div className="w-full sticky top-0 lg:top-16 z-30 bg-background/90 backdrop-blur-md pt-2 pb-2">
+                    <div className="w-full sticky top-0 lg:top-16 z-30 bg-background/90 bg-white pt-2 pb-2">
                         <Search />
                     </div>
 
                     {/* Kategoriyalar – 1024px dan keyin chiqadi, joyida turadi */}
-                    
+
                     {/* // Sticky nav (desktop va tablet) */}
+                    {/* Tablet uchun sticky nav – scrollable button-style */}
                     <motion.nav
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, ease: 'easeOut' }}
+                        transition={{ duration: 0.4, ease: "easeOut" }}
                         className="sticky top-[75px] z-30 hidden md:block lg:hidden mt-2 bg-background"
                     >
-                        <div className="bg-background/90 rounded-xl shadow-md p-2 border border-border overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-hide md:h-16">
+                        <div className="flex items-center gap-3 overflow-x-auto px-2 py-2 rounded-xl shadow-md border border-border bg-background/90 scrollbar-hide">
                             {data.map((item) => (
                                 <a
                                     key={item.id}
                                     href={`#${item.id}`}
                                     onClick={(e) => handleLinkClick(e, item.id)}
                                     className={cn(
-                                        "inline-flex items-center gap-2 rounded-lg px-3 py-1 text-base md:text-md font-medium transition-all duration-150 hover:scale-105 hover:shadow hover:bg-muted/70 mx-1 md:h-10",
-                                        { "bg-muted font-semibold text-primary": activeLink === item.id }
+                                        "flex-shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm md:text-base font-medium transition-all duration-150 whitespace-nowrap",
+                                        "border",
+                                        activeLink === item.id
+                                            ? "bg-muted text-primary font-semibold shadow-inner"
+                                            : "bg-muted/50 text-muted-foreground hover:bg-muted/70"
                                     )}
                                 >
-                                    {item.image && <item.image className="h-6 w-6" />}
+                                    {item.image && <item.image className="h-5 w-5" />}
                                     {item.imageSrc && (
-                                        <img src={item.imageSrc} className="h-6 w-6 object-contain" alt={item.title} />
+                                        <img
+                                            src={item.imageSrc}
+                                            className="h-6 w-6 object-contain rounded-md"
+                                            alt={item.title}
+                                        />
                                     )}
                                     <span className="truncate">{item.title}</span>
                                 </a>
                             ))}
                         </div>
                     </motion.nav>
-{/* 
+
+                    {/* 
 // Sticky nav (mobil) */}
                     <motion.nav
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, ease: 'easeOut', delay: 0.1 }}
+                        transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
                         className="block md:hidden sticky top-[79px] z-30 mt-2 bg-background"
                     >
-                        <div className="bg-background/90 rounded-xl shadow-md p-3 border border-border overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-hide flex items-center gap-2">
+                        <div className="flex items-center gap-3 overflow-x-auto scrollbar-hide px-2 pb-2">
                             {data.map((item) => (
                                 <a
                                     key={item.id}
                                     href={`#${item.id}`}
                                     onClick={(e) => handleLinkClick(e, item.id)}
                                     className={cn(
-                                        "inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 hover:scale-105 hover:shadow hover:bg-muted/70 mx-1",
-                                        { "bg-muted font-semibold text-primary": activeLink === item.id }
+                                        "flex-shrink-0 flex items-center gap-2 rounded-full px-2 py-2 text-sm font-medium transition-all shadow-sm duration-150 whitespace-nowrap",
+                                        "border",
+                                        activeLink === item.id
+                                            ? "bg-red-600 text-white shadow-lg"
+                                            : "bg-muted text-muted-foreground hover:bg-muted/80"
                                     )}
                                 >
-                                    {item.image && <item.image className="h-4 w-4" />}
+                                    {item.image && <item.image className="h-5 w-5" />}
                                     {item.imageSrc && (
-                                        <img src={item.imageSrc} className="h-5 w-5 object-contain" alt={item.title} />
+                                        <img
+                                            src={item.imageSrc}
+                                            className="h-7 w-7 rounded-full object-cover"
+                                            alt={item.title}
+                                        />
                                     )}
                                     <span className="truncate">{item.title}</span>
                                 </a>
