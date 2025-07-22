@@ -7,9 +7,9 @@ import { useParams } from "react-router-dom";
 export default function Profile() {
   const { params } = useParams();
   return (
-    <div className={`${styles.container}`}>
+    <div className={`${styles.container} h-screen`}>
       <BackButton className="mt-[12px]" />
-      <div className="w-full grid grid-cols-1 bg-card min-[500px]:grid-cols-[1fr_2fr] gap-x-10 gap-y-6">
+      <div className="w-full grid grid-cols-1 min-[500px]:grid-cols-[1fr_2fr] gap-x-10 gap-y-6">
         <div>
           <ProfileAside />
         </div>

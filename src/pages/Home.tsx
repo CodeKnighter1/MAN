@@ -15,10 +15,16 @@ export function Home() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [quantity, setQuantity] = useState(1);
     const [isClient, setIsClient] = useState(false);
+    const [searchTerm, setSearchTerm] = useState("");
 
     useEffect(() => {
         setIsClient(true);
     }, []);
+
+    const filteredProducts = products.filter((product) =>
+        product.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        product.description.toLowerCase().includes(searchTerm.toLowerCase()
+    ));
 
     const handleCardClick = (product: Product) => {
         setSelectedProduct(product);
@@ -115,17 +121,17 @@ export function Home() {
             <div className="flex flex-col lg:flex-row flex-1 h-auto">
                 {isClient && (
                     <Sidebar
-                        className="hidden md:block w-72 px-4 mt-[77px] bg-card dark:bg-card shadow-lg"
+                        className="hidden md:block w-72 px-4 mt-[77px] shadow-lg"
                     >
                         <SidebarContent>
-                            <nav className="hidden md:flex flex-col gap-2 pl-2">
+                            <nav className="hidden md:flex flex-col gap-2 pl-2 bg-white dark:bg-background">
                                 {data.map((item) => (
                                     <a
                                         key={item.id}
                                         href={`#${item.id}`}
                                         onClick={(e) => handleLinkClick(e, item.id)}
                                         className={cn(
-                                            "bg-kategory flex items-center gap-3 rounded-xl shadow-lg dark:shadow-md px-2 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] hover:shadow hover:bg-muted hover:text-primary text-foreground",
+                                            "flex items-center gap-3 rounded-xl shadow-lg bg-gray-200 dark:bg-gray-700 dark:shadow-md px-2 py-3 text-sm font-medium transition-all duration-200 hover:scale-[1.02] hover:shadow hover:bg-muted hover:text-primary text-foreground",
                                             {
                                                 "bg-muted font-semibold text-primary shadow-inner": activeLink === item.id,
                                             }
@@ -150,27 +156,23 @@ export function Home() {
 
                 <SidebarInset
                     ref={mainRef}
-                    className="scrollbar-thin flex-1 p-6 pt-[10px] h-full overflow-visible bg-background"
+                    className="scrollbar-thin flex-1 p-0 pt-[10px] h-full overflow-visible bg-background"
                 >
                     {/* Header – harakatlanadi */}
                     <Header />
 
                     {/* Search – joyida turadi */}
-                    <div className="w-full sticky top-0 lg:top-16 z-30 bg-background/90 bg-white pt-2 pb-2">
-                        <Search />
+                    <div className="w-full sticky top-0 lg:top-16 z-30 pt-0 pb-2">
+                        <Search value={searchTerm} onChange={setSearchTerm} />
                     </div>
 
-                    {/* Kategoriyalar – 1024px dan keyin chiqadi, joyida turadi */}
-
-                    {/* // Sticky nav (desktop va tablet) */}
-                    {/* Tablet uchun sticky nav – scrollable button-style */}
                     <motion.nav
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
-                        className="sticky top-[75px] z-30 hidden md:block lg:hidden mt-2 bg-background"
+                        className="sticky top-[57px] z-30 hidden md:block lg:hidden mt-2 bg-background"
                     >
-                        <div className="flex items-center gap-3 overflow-x-auto px-2 py-2 rounded-xl shadow-md border border-border bg-background/90 scrollbar-hide">
+                        <div className="flex items-center gap-3 overflow-x-auto px-2 py-3 rounded-xl shadow-md border border-border bg-background/90 scrollbar-hide">
                             {data.map((item) => (
                                 <a
                                     key={item.id}
@@ -204,9 +206,9 @@ export function Home() {
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
-                        className="block md:hidden sticky top-[79px] z-30 mt-2 bg-background"
+                        className="block md:hidden sticky top-[58px] z-30 mt-2 bg-background"
                     >
-                        <div className="flex items-center gap-3 overflow-x-auto scrollbar-hide px-2 pb-2">
+                        <div className="flex items-center gap-3 overflow-x-auto scrollbar-hide px-2 py-2 pb-2">
                             {data.map((item) => (
                                 <a
                                     key={item.id}
@@ -246,11 +248,11 @@ export function Home() {
                                 }}
                                 className="scroll-mt-24"
                             >
-                                <h2 className="text-3xl font-bold mb-6 md:mt-5 lg:mt-0 text-foreground">
+                                <h2 className="text-3xl font-bold mb-6 md:mt-5 lg:mt-0 px-2 text-foreground">
                                     {item.title}
                                 </h2>
-                                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                                    {products.map((product) => (
+                                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 px-2 gap-6">
+                                    {filteredProducts.map((product) => (
                                         <ProductCard
                                             key={product.id}
                                             price={product.price}
@@ -260,6 +262,11 @@ export function Home() {
                                             onClick={() => handleCardClick(product)}
                                         />
                                     ))}
+                                    {filteredProducts.length === 0 && (
+                                        <div className="col-span-full text-center text-muted-foreground">
+                                            No products found.
+                                        </div>
+                                    )}
                                 </div>
                             </section>
                         ))}

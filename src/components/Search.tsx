@@ -1,33 +1,39 @@
-// import { Button } from "@/components/ui/button";
+// Search.tsx
 import { Input } from "@/components/ui/input";
 import { IoIosSearch, IoMdClose } from "react-icons/io";
-import { useState } from "react";
+import React from "react";
 
-export default function Search() {
-    const [value, setValue] = useState("");
-    return (
-        <form className="w-full flex sm:flex-row items-center gap-4 pt-3 px-2 sm:px-4 bg-card text-foregroundx` shadow-md">
-            <div className="relative w-full sm:max-w-[100%]">
-                <IoIosSearch className="absolute top-1/2 left-3 -translate-y-1/2 text-xl text-muted-foreground" />
-                <Input
-                    placeholder="Searching..."
-                    value={value}
-                    onChange={(e) => setValue(e.target.value)}
-                    className="w-full text-base h-[52px] md:h-[50px] pl-10 pr-10 mb-1 rounded-3xl bg-transparent text-foreground shadow-none focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-200"
-                />
-                {value && (
-                    <IoMdClose
-                        className="cursor-pointer text-xl text-muted-foreground absolute top-1/2 right-3 -translate-y-1/2 hover:text-destructive transition"
-                        onClick={() => setValue("")}
-                    />
-                )}
-            </div>
-            {/* <Button
-                className="h-[36px] md:h-[44px] px-8 w-full sm:w-auto bg-primary text-primary-foreground rounded-md md:rounded-xl font-semibold shadow-md hover:shadow-lg transition-all duration-200 hover:scale-105"
-                type="submit"
-            >
-                Qidirish
-            </Button> */}
-        </form>
-    )
+interface SearchProps {
+  value: string;
+  onChange: (value: string) => void;
 }
+
+const Search: React.FC<SearchProps> = ({ value, onChange }) => {
+  return (
+    <form className="w-full flex sm:flex-row items-center gap-4 pt-1 bg-background shadow-md">
+      <div className="relative w-full sm:max-w-[100%]">
+        {/* 🔍 Search icon */}
+        <IoIosSearch className="absolute top-1/2 left-3 -translate-y-1/2 text-xl text-muted-foreground" />
+
+        {/* 📝 Input field */}
+        <Input
+          placeholder="Searching..."
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full text-base h-[52px] md:h-[50px] pl-10 pr-10 mb-1 rounded-3xl shadow-none bg-background focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-200"
+        />
+
+        {/* ❌ Clear icon */}
+        {value && (
+          <IoMdClose
+            className="cursor-pointer text-xl text-muted-foreground absolute top-1/2 right-3 -translate-y-1/2 hover:text-destructive transition"
+            onClick={() => onChange("")}
+          />
+        )}
+      </div>
+    </form>
+  );
+};
+
+export default Search;
+// Usage example in a component

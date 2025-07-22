@@ -24,7 +24,7 @@ export default function Favourites() {
                                         <div className="flex items-end gap-3">
                                             <div className="flex flex-col">
                                                 <h3 className="text-base mb-1 font-semibold text-primary">{item.name}</h3>
-                                                <p className="text-sm text-gray-600 dark:text-gray-400">{item.description}</p>
+                                                {/* <p className="text-sm text-gray-600 dark:text-gray-400">{item.description}</p> */}
                                             </div>
                                             <FaHeart
                                                 className="text-xl absolute top-3 right-3 cursor-pointer text-red-600 fill-red-600"

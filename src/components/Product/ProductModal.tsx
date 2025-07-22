@@ -68,7 +68,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
   return (
     <DialogPrimitive.Root open={isOpen} onOpenChange={onClose}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[998]" />
+        <DialogPrimitive.Overlay className="fixed inset-0 backdrop-blur-sm z-[998]" />
         <DialogPrimitive.Content className={cn("fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] sm:max-w-md md:max-w-2xl lg:max-w-4xl justify-center items-center bg-card text-card-foreground rounded-xl p-0 shadow-md border border-border z-[999]")}>
           <div className="grid grid-cols-1  md:grid-cols-2">
             {/* Left card: img */}
@@ -78,10 +78,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
                 alt={product.title}
                 className="w-full max-h-[320px] object-contain rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:brightness-110"
               />
-              <p className="mt-4 text-2xl sm:text-3xl font-semibold text-primary">
-                {totalPrice}
-                {currency && <span className="ml-1">{currency}</span>}
-              </p>
+
             </div>
             {/* Right card: content */}
             <div className="flex flex-col p-4 md:p-6">
@@ -94,7 +91,7 @@ const ProductModal: React.FC<ProductModalProps> = ({
               </Button>
               <div className="flex-grow">
                 <DialogPrimitive.Title asChild>
-                  <h2 className="text-2xl sm:text-3xl font-bold mb-2 tracking-wide leading-snug">
+                  <h2 className="text-2xl sm:text-3xl font-serif mb-2 tracking-wide leading-snug">
                     {product.title}
                   </h2>
                 </DialogPrimitive.Title>
@@ -103,10 +100,16 @@ const ProductModal: React.FC<ProductModalProps> = ({
                 </p>
               </div>
               <div className="mt-6 flex flex-col justify-start">
-                <ProductCounter count={quantity} setCount={setQuantity} className='mb-4 w-max' />
+                <div className='flex items-center gap-4'>
+                  <ProductCounter count={quantity} setCount={setQuantity} className='mb-4 w-max' />
+                  <p className="mb-4 text-2xl sm:text-3xl font-sans text-primary">
+                    {totalPrice}
+                    {currency && <span className="ml-1">{currency}</span>}
+                  </p>
+                </div>
                 <Button
                   onClick={handleAddToBasket}
-                  className="w-full h-12 bg-primary text-primary-foreground font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
+                  className="w-full h-12 font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
                 >
                   <SlBasket className="text-xl" />
                   Добавить в корзину

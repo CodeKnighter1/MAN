@@ -35,7 +35,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ price, image, title, descript
 
     <div
       onClick={onClick}
-      className="card w-full max-w-[350px] mx-auto cursor-pointer relative overflow-hidden group transition-transform duration-300 hover:scale-[1.02]"
+      className="bg-gray-100 dark:bg-gray-900 w-full max-w-[350px] rounded-lg mx-auto cursor-pointer relative overflow-hidden group transition-transform duration-300 hover:scale-[1.02]"
     >
       <div className='px-1.5 pt-1.5 rounded-md'>
         {/* 🖼 Image */}
@@ -48,13 +48,13 @@ const ProductCard: React.FC<ProductCardProps> = ({ price, image, title, descript
       {/* 📄 Content */}
       <div className="px-4 mt-1 sm:py-3 lg:pb-2.5">
         {/* 💰 Price */}
-        <div className="text-2xl font-semibold font-sans text-primary mb-1 lg:mb-2">
+        <div className="text-xl font-semibold font-sans text-primary mb-1 lg:mb-2">
           {price}
         </div>
         {/* 📝 Title + Description + Favorite */}
         <div className="flex items-start gap-2">
           <div className="flex flex-col flex-grow">
-            <h3 className="text-lg font-semibold font-poppins mb-2 lg:mb-1 text-primary leading-snug">
+            <h3 className="text-mg font-semibold font-sans mb-2 lg:mb-1 text-primary leading-snug">
               {title}
             </h3>
             {/* <p className="mt-0.5 sm:mt-2.5 lg:mt-2 text-sm text-foreground/70 leading-relaxed">

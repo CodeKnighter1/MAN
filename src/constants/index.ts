@@ -37,21 +37,21 @@ export const products: Product[] = [
         id: 1,
         price: '67000 UZS',
         image: 'https://f3de18c8-cd97-436c-ad9e-8e1dc2839628.selstorage.ru/ru/bursadoner/13984/bbea4362-dd59-4342-9aac-cb9207607806-752x552x100.webp',
-        title: 'Lorem-1',
+        title: 'Steak Salat',
         description: 'A delicious and refreshing salad.'
     },
     {
         id: 2,
         price: '45000 UZS',
         image: 'https://f3de18c8-cd97-436c-ad9e-8e1dc2839628.selstorage.ru/ru/bursadoner/13984/bbea4362-dd59-4342-9aac-cb9207607806-752x552x100.webp',
-        title: 'Lorem-2',
+        title: 'Caesar Salad',
         description: 'A delicious and refreshing salad.'
     },
     {
         id: 3,
         price: '42000 UZS',
         image: 'https://f3de18c8-cd97-436c-ad9e-8e1dc2839628.selstorage.ru/ru/bursadoner/13984/bbea4362-dd59-4342-9aac-cb9207607806-752x552x100.webp',
-        title: 'Lorem-3',
+        title: 'Turechiskiy donar',
         description: 'A delicious and refreshing salad.'
     },
     {

@@ -39,7 +39,7 @@ export default function UserInfo() {
                             render={({ field }) => (
                                 <FormItem>
                                     <FormControl>
-                                        <Input placeholder="Raqamingiz" className={cn(styles.input, "w-full min-w-0")} {...field} type="phone" inputMode="numeric" />
+                                        <Input placeholder="Raqamingiz" className={cn(styles.input, "w-full min-w-0 bg-background")} {...field} type="phone" inputMode="numeric" />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -51,7 +51,7 @@ export default function UserInfo() {
                             render={({ field }) => (
                                 <FormItem>
                                     <FormControl>
-                                        <Input placeholder="Ismingizni" className={cn(styles.input, "w-full min-w-0")} {...field} />
+                                        <Input placeholder="Ismingizni" className={cn(styles.input, "w-full min-w-0 bg-background")} {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>

@@ -13,12 +13,12 @@ export default function Basket() {
     const totalCount = basket.reduce((sum, item) => sum + item.count, 0);
     const totalPrice = basket.reduce((sum, item) => sum + Number(item.price.replace(/[^\d.]/g, "")) * item.count, 0);
     return (
-        <div className={`${styles.container} py-4 bg-background text-foreground`}> {/* Add vertical padding for mobile */}
+        <div className={`${styles.container} py-4 bg-background text-foreground z-40 h-screen`}> {/* Add vertical padding for mobile */}
             <BackButton className="ml-0 mb-4 sm:ml-auto" />
             <div className="flex flex-col gap-6 w-full lg:flex-row lg:gap-8">
                 {/* Orders List */}
                 <Card className="w-full lg:w-2/3 flex flex-col gap-0 pt-4 px-2 sm:px-4 bg-card text-card-foreground border border-border shadow-md rounded-sm">
-                    <h2 className="text-xl sm:text-2xl md:text-3xl leading-tight uppercase font-bold mb-4 sm:mb-6">
+                    <h2 className="text-xl   sm:text-2xl md:text-3xl leading-tight uppercase font-sans mb-4 sm:mb-6">
                         Savatchadagi mahsulotlar
                     </h2>
                     {basket.length === 0 ? (
@@ -34,7 +34,7 @@ export default function Basket() {
                                 <div className="flex flex-1 flex-col sm:flex-row justify-between w-full gap-2">
                                     <div className="flex flex-col gap-2 sm:gap-3">
                                         <h3 className="text-lg sm:text-xl font-semibold uppercase">{item.name}</h3>
-                                        <span className="text-base sm:text-lg font-bold">{Number(item.price.replace(/[^\d.]/g, "")) * item.count} UZS</span>
+                                        <span className="text-xl sm:text-lg font-sans">{Number(item.price.replace(/[^\d.]/g, "")) * item.count} UZS</span>
                                     </div>
                                     <div className="flex flex-row sm:flex-col justify-between items-center sm:items-end gap-2 sm:gap-4 mt-2 sm:mt-0">
                                         <RiDeleteBin6Fill className="text-priorty cursor-pointer text-2xl" onClick={() => removeFromBasket(item.id)} />
