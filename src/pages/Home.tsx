@@ -24,7 +24,7 @@ export function Home() {
     const filteredProducts = products.filter((product) =>
         product.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         product.description.toLowerCase().includes(searchTerm.toLowerCase()
-    ));
+        ));
 
     const handleCardClick = (product: Product) => {
         setSelectedProduct(product);
@@ -248,7 +248,7 @@ export function Home() {
                                 }}
                                 className="scroll-mt-24"
                             >
-                                <h2 className="text-3xl font-bold mb-6 md:mt-5 lg:mt-0 px-2 text-foreground">
+                                <h2 className="text-2xl font-semibold mb-6 md:mt-5 lg:mt-0 px-2 text-foreground">
                                     {item.title}
                                 </h2>
                                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 px-2 gap-6">

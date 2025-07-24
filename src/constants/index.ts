@@ -42,7 +42,7 @@ export const products: Product[] = [
     },
     {
         id: 2,
-        price: '45000 UZS',
+        price: '45000 UZS', 
         image: 'https://f3de18c8-cd97-436c-ad9e-8e1dc2839628.selstorage.ru/ru/bursadoner/13984/bbea4362-dd59-4342-9aac-cb9207607806-752x552x100.webp',
         title: 'Caesar Salad',
         description: 'A delicious and refreshing salad.'
