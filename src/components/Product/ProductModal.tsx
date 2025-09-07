@@ -1,6 +1,6 @@
+// ✅ TO‘LIQ TO‘G‘RILANGAN `ProductModal.tsx`:
 import { Button } from '@/components/ui/button';
 import ProductCounter from '@/components/ProductCounter';
-import { useEffect } from 'react';
 import { SlBasket } from 'react-icons/sl';
 import { useBasketStore } from '@/store/basketStore';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
@@ -28,24 +28,9 @@ const ProductModal: React.FC<ProductModalProps> = ({
   isOpen,
   onClose,
   quantity = 1,
-  setQuantity = () => { },
+  setQuantity = () => {},
 }) => {
   const addToBasket = useBasketStore((state) => state.addToBasket);
-
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      document.body.style.height = '100vh';
-      document.documentElement.style.overflow = 'hidden';
-      document.documentElement.style.height = '100vh';
-    }
-    return () => {
-      document.body.style.overflow = '';
-      document.body.style.height = '';
-      document.documentElement.style.overflow = '';
-      document.documentElement.style.height = '';
-    };
-  }, [isOpen]);
 
   if (!isOpen || !product) return null;
 
@@ -69,18 +54,20 @@ const ProductModal: React.FC<ProductModalProps> = ({
     <DialogPrimitive.Root open={isOpen} onOpenChange={onClose}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 backdrop-blur-sm z-[998]" />
-        <DialogPrimitive.Content aria-describedby="product-modal-desc" className={cn("fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] sm:max-w-md md:max-w-2xl lg:max-w-4xl justify-center items-center bg-card text-card-foreground rounded-xl p-0 shadow-md border border-border z-[999]")}>
-          <div className="grid grid-cols-1  md:grid-cols-2">
-            {/* Left card: img */}
+        <DialogPrimitive.Content
+          aria-describedby="product-modal-desc"
+          className={cn(
+            "fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] sm:max-w-md md:max-w-2xl lg:max-w-4xl bg-card text-card-foreground rounded-xl p-0 shadow-md border border-border z-[999]"
+          )}
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2">
             <div className="p-4 md:p-6 flex flex-col items-center justify-center bg-kategory rounded-t-xl md:rounded-l-xl md:rounded-tr-none">
               <img
                 src={product.image}
                 alt={product.title}
                 className="w-full max-h-[320px] object-contain rounded-xl shadow-md transition-transform duration-300 hover:scale-105 hover:brightness-110"
               />
-
             </div>
-            {/* Right card: content */}
             <div className="flex flex-col p-4 md:p-6">
               <Button
                 variant="ghost"
@@ -100,8 +87,12 @@ const ProductModal: React.FC<ProductModalProps> = ({
                 </p>
               </div>
               <div className="mt-6 flex flex-col justify-start">
-                <div className='flex items-center gap-4'>
-                  <ProductCounter count={quantity} setCount={setQuantity} className='mb-4 w-max' />
+                <div className="flex items-center gap-4">
+                  <ProductCounter
+                    count={quantity}
+                    setCount={setQuantity}
+                    className="mb-4 w-max"
+                  />
                   <p className="mb-4 text-2xl sm:text-3xl font-sans text-primary">
                     {totalPrice}
                     {currency && <span className="ml-1">{currency}</span>}

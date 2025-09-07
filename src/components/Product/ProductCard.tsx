@@ -16,6 +16,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ price, image, title, descript
   const favourites = useFavouritesStore((state) => state.favourites);
   const removeFromFavourites = useFavouritesStore((state) => state.removeFromFavourites);
   const isFavourited = favourites.some(fav => fav.name === title && fav.img === image);
+
   const handleFavourite = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (isFavourited) {
@@ -37,7 +38,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ price, image, title, descript
       onClick={onClick}
       className="bg-gray-100 dark:bg-gray-900 w-full max-w-[350px] rounded-lg mx-auto cursor-pointer relative overflow-hidden group transition-transform duration-300 hover:scale-[1.02]"
     >
-      <div className='px-1.5 pt-1.5 rounded-md'>
+      <div className='px-3 pt-1.5 rounded-md'>
         {/* 🖼 Image */}
         <LazyImage
           srcset={image}

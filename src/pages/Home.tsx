@@ -16,6 +16,7 @@ export function Home() {
     const [quantity, setQuantity] = useState(1);
     const [isClient, setIsClient] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
+    const [clickY, setClickY] = useState(0);
 
     useEffect(() => {
         setIsClient(true);
@@ -238,7 +239,7 @@ export function Home() {
 
 
                     {/* Product Sections */}
-                    <div className="space-y-8 mt-6">
+                    <div className="space-y-8 mt-6 px-2">
                         {data.map((item) => (
                             <section
                                 key={item.id}
